@@ -1,4 +1,4 @@
-export CFLAGS := -ggdb -Wall -Wextra -std=c11 -Wno-unused-parameter -Wno-unused-value
+export CFLAGS := -ggdb -Wall -Wextra -std=c99 -Wno-unused-parameter -Wno-unused-value
 
 tools:
 	$(MAKE) -C tools
