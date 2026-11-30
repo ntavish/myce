@@ -1,2 +1,4 @@
 build/
 reference/
+.cache/
+compile_commands.json

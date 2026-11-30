@@ -32,7 +32,7 @@ struct myce_arena *arena_init(size_t min_block_size);
  *
  * @param[in,out] arena Pointer returned via `arena_init()`
  * @param[in] size Requested size
- * @param[in] alignment Alignment of allocated memory. Power of 2 is required, 0 gives alignment of `max_align_t`.
+ * @param[in] alignment Alignment of allocated memory. 0 gives alignment of `max_align_t`.
  *
  * @return Pointer to allocated memory. If size is 0, a unique pointer is returned.
  * If memory could not be allocated, `abort()`.
