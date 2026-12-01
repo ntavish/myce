@@ -32,7 +32,8 @@ struct myce_arena *arena_init(size_t min_block_size);
  *
  * @param[in,out] arena Pointer returned via `arena_init()`
  * @param[in] size Requested size
- * @param[in] alignment Alignment of allocated memory. 0 gives alignment of `max_align_t`.
+ * @param[in] alignment Alignment of allocated memory. Clamped to alignment of `max_align_t`,
+ * and 0 gives the same (default).
  *
  * @return Pointer to allocated memory. If size is 0, a unique pointer is returned.
  * If memory could not be allocated, `abort()`.
@@ -47,7 +48,7 @@ void *arena_alloc(struct myce_arena *arena, size_t size, size_t alignment);
 void arena_destroy(struct myce_arena *arena);
 
 /**
- * @brief Reset arena without freeing regions. All previous allocations are invalid.
+ * @brief Reset arena without freeing regions (except oversized allocations). All previous allocations are invalid.
  *
  * @param[in,out] arena Pointer to a valid and initialized arena.
  */
